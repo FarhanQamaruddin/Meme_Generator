@@ -1,19 +1,34 @@
 import React from 'react';
 
 function MemeSelector({ memes, selectedMemeUrl, setSelectedMemeUrl }) {
-  return (
-    <div className="selector-box">
-      <label htmlFor="meme-select">Choose a Meme Template:</label>
-      <select 
-        id="meme-select" 
-        value={selectedMemeUrl} 
-        onChange={(e) => setSelectedMemeUrl(e.target.value)}
-      >
-        <option value="">-- {memes.length ? 'Select a Template' : 'Loading Memes...'} --</option>
-        {memes.map(meme => (
-          <option key={meme.id} value={meme.url}>{meme.name}</option>
+  if (!memes.length) {
+    return (
+      <div className="gallery" aria-busy="true">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="thumb thumb-skeleton" />
         ))}
-      </select>
+      </div>
+    );
+  }
+
+  return (
+    <div className="gallery">
+      {memes.map(meme => {
+        const isSelected = meme.url === selectedMemeUrl;
+        return (
+          <button
+            key={meme.id}
+            type="button"
+            className={`thumb${isSelected ? ' is-selected' : ''}`}
+            aria-pressed={isSelected}
+            title={meme.name}
+            onClick={() => setSelectedMemeUrl(meme.url)}
+          >
+            <img src={meme.url} alt={meme.name} loading="lazy" />
+            <span className="thumb-name">{meme.name}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

@@ -3,11 +3,12 @@ import React, { useEffect, useRef } from 'react';
 function MemeCanvas({ selectedMemeUrl, topText, bottomText }) {
   const canvasRef = useRef(null);
   const imageRef = useRef(new Image());
+
   useEffect(() => {
     if (!selectedMemeUrl) return;
 
     const img = imageRef.current;
-    img.crossOrigin = "anonymous"; 
+    img.crossOrigin = "anonymous";
     img.src = selectedMemeUrl;
 
     img.onload = () => {
@@ -24,7 +25,7 @@ function MemeCanvas({ selectedMemeUrl, topText, bottomText }) {
   const drawMeme = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext('2d');
     const img = imageRef.current;
 
@@ -53,21 +54,29 @@ function MemeCanvas({ selectedMemeUrl, topText, bottomText }) {
   const handleDownload = () => {
     const canvas = canvasRef.current;
     const dataURL = canvas.toDataURL('image/jpeg');
-    
+
     const link = document.createElement('a');
     link.download = 'my-meme.jpg';
     link.href = dataURL;
     link.click();
   };
 
-  if (!selectedMemeUrl) return <p className="placeholder-text">Please select a meme to start editing!</p>;
+  if (!selectedMemeUrl) {
+    return (
+      <p className="placeholder-text">
+        Select a template from the panel to start editing.
+      </p>
+    );
+  }
 
   return (
     <div className="canvas-section">
       <div className="canvas-container">
         <canvas ref={canvasRef}></canvas>
       </div>
-      <button onClick={handleDownload}>Download Meme</button>
+      <button type="button" className="btn btn-primary" onClick={handleDownload}>
+        Download Meme
+      </button>
     </div>
   );
 }
